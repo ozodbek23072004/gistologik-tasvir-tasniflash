@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# bmi.aitizim.uz — serverni bir marta sozlash (root kerak).
+# bmi.ozodbek.codes — serverni bir marta sozlash (root kerak).
 #
 # Serverda ishlatiladi (yoki local'dan: ssh -t serfayz 'bash -s' < shu_fayl):
 #
-#   1. /var/www/bmi.aitizim.uz/dist papkasini yaratadi
+#   1. /var/www/bmi.ozodbek.codes/dist papkasini yaratadi
 #   2. nginx vhost'ni o'rnatib, yoqadi
 #   3. Let's Encrypt sertifikatini oladi (HTTP-01, Cloudflare orqali o'tadi)
 #   4. Sertifikatli yakuniy konfigni qo'yib, nginx'ni reload qiladi
@@ -13,7 +13,7 @@
 #
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-bmi.aitizim.uz}"
+DOMAIN="${DOMAIN:-bmi.ozodbek.codes}"
 WEB_ROOT="/var/www/$DOMAIN/dist"
 OWNER="${OWNER:-bekjuraqulov117:www-data}"
 NGINX_AVAILABLE="/etc/nginx/sites-available/$DOMAIN.conf"

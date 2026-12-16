@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 #
-# bmi.aitizim.uz — frontend'ni serverga chiqarish.
+# bmi.ozodbek.codes — frontend'ni serverga chiqarish.
 #
 #   ./deploy/deploy.sh              # build + rsync (eng ko'p ishlatiladigan)
 #   ./deploy/deploy.sh --push       # avval GitHubga push, keyin deploy
 #   ./deploy/deploy.sh --no-build   # mavjud dist ni ko'chiradi
 #
-# Serverga kod /var/www/bmi.aitizim.uz/dist ga tushadi (nginx shu papkani
+# Serverga kod /var/www/bmi.ozodbek.codes/dist ga tushadi (nginx shu papkani
 # xizmat qiladi). Statik fayllar uchun nginx'ni reload qilish shart emas.
 #
 set -euo pipefail
 
 HOST="${DEPLOY_HOST:-serfayz}"
-REMOTE_DIR="${DEPLOY_DIR:-/var/www/bmi.aitizim.uz/dist}"
+REMOTE_DIR="${DEPLOY_DIR:-/var/www/bmi.ozodbek.codes/dist}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANCH="${DEPLOY_BRANCH:-master}"
 
@@ -52,5 +52,5 @@ rsync -az --delete --chmod=D2775,F664 \
 
 log "Tekshiruv"
 size="$(ssh -o BatchMode=yes "$HOST" "du -sh '$REMOTE_DIR' | cut -f1")"
-code="$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://bmi.aitizim.uz/ || echo '???')"
-log "Serverdagi hajm: $size · https://bmi.aitizim.uz/ → HTTP $code"
+code="$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://bmi.ozodbek.codes/ || echo '???')"
+log "Serverdagi hajm: $size · https://bmi.ozodbek.codes/ → HTTP $code"

@@ -17,17 +17,19 @@ Brauzer → Cloudflare (edge, SSL shu yerda) → origin nginx (193.180.210.193) 
 
 ---
 
-## 1. `bmi.aitizim.uz` — allaqachon tayyor ✅
+## 1. `bmi.ozodbek.codes` — BMI ilovasi ✅
 
-`aitizim.uz` zonasi Cloudflare'da va `*` wildcard yozuvi bor, shuning uchun
-`bmi.aitizim.uz` qo'shimcha sozlashsiz ishladi:
+Gistologik tasvir klassifikatsiyasi ilovasi (React + Vite SPA).
 
 | Nima | Holat |
 |---|---|
-| DNS | wildcard `*.aitizim.uz` → 193.180.210.193 (Proxied) |
-| nginx | `/etc/nginx/sites-available/bmi.aitizim.uz.conf` |
-| Fayllar | `/var/www/bmi.aitizim.uz/dist` |
-| SSL | `/etc/letsencrypt/live/bmi.aitizim.uz/` (2027-03-16 gacha, avto-yangilanadi) |
+| DNS | `ozodbek.codes` zonasi Cloudflare'da, `*` wildcard yozuvi → `193.180.210.193` (Proxied) |
+| nginx | `/etc/nginx/sites-available/bmi.ozodbek.codes.conf` |
+| Fayllar | `/var/www/bmi.ozodbek.codes/dist` |
+| SSL | `ozodbek.codes` wildcard sertifikati (`*.ozodbek.codes` + `ozodbek.codes`) — **alohida cert yo'q** |
+
+Eski manzil `https://bmi.aitizim.uz` → `https://bmi.ozodbek.codes` ga **301
+redirect** qiladi (yo'l saqlanadi), sertifikati o'z LE certi bilan turadi.
 
 Yangilash: `./deploy/deploy.sh`
 

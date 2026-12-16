@@ -33,7 +33,7 @@ npm run dev        # http://localhost:5274
 
 ## Deploy (production)
 
-Sayt: **https://bmi.aitizim.uz** (serfayz serveri · nginx + Let's Encrypt · Cloudflare Full strict)
+Sayt: **https://bmi.ozodbek.codes** (serfayz serveri · nginx + Let's Encrypt · Cloudflare Full strict)
 
 ```bash
 ./deploy/deploy.sh          # build + serverga ko'chirish
@@ -42,8 +42,8 @@ Sayt: **https://bmi.aitizim.uz** (serfayz serveri · nginx + Let's Encrypt · Cl
 
 | Nima | Qayerda |
 |---|---|
-| Statik build | `/var/www/bmi.aitizim.uz/dist` |
-| nginx vhost | `deploy/nginx/bmi.aitizim.uz.conf` |
+| Statik build | `/var/www/bmi.ozodbek.codes/dist` |
+| nginx vhost | `deploy/nginx/bmi.ozodbek.codes.conf` |
 | Serverni birinchi sozlash | `deploy/install-server.sh` (root) |
 | Cloudflare qo'llanmasi | `deploy/CLOUDFLARE.md` |
 
