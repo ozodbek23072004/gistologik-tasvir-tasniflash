@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@import "./styles/accents.css";
+@import "./styles/fonts.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Apple minimalizm — rang tizimi ─────────────────────────────────────
+   Light: #f5f5f7 fon, oq sirtlar, #1d1d1f matn, #0071e3 aksent.
+   Dark:  #000 fon, #1d1d1f sirtlar, #f5f5f7 matn, #0a84ff aksent.
+   ───────────────────────────────────────────────────────────────────── */
+:root {
+  --app-bg: #f3f6fc;
+  --app-surface: #ffffff;
+  --app-surface-2: #f8fafc;
+  --app-ink: #0f172a;
+  --app-sub: #64748b;
+  --app-muted: #94a3b8;
+  --app-line: rgba(15, 23, 42, 0.08);
+  --app-hover: rgba(15, 23, 42, 0.05);
+  --app-accent: #2563eb;
+  --app-accent-hover: #1d4ed8;
+  --app-accent-soft: rgba(37, 99, 235, 0.1);
+  --app-positive: #10b981;
+  --app-positive-text: #059669;
+  --app-negative: #f43f5e;
+  --app-negative-text: #e11d48;
+  --app-warning: #f59e0b;
+  --app-warning-text: #d97706;
+  --app-shadow-card: 0 20px 60px -32px rgba(15, 23, 42, 0.45);
+  --app-shadow-float: 0 28px 80px -40px rgba(15, 23, 42, 0.5);
+}
+
+.dark {
+  --app-bg: #070b16;
+  --app-surface: #0e1526;
+  --app-surface-2: #16203a;
+  --app-ink: #f1f5f9;
+  --app-sub: #94a3b8;
+  --app-muted: #64748b;
+  --app-line: rgba(255, 255, 255, 0.1);
+  --app-hover: rgba(255, 255, 255, 0.08);
+  --app-accent: #3b82f6;
+  --app-accent-hover: #60a5fa;
+  --app-accent-soft: rgba(59, 130, 246, 0.16);
+  --app-positive: #34d399;
+  --app-positive-text: #34d399;
+  --app-negative: #fb7185;
+  --app-negative-text: #fb7185;
+  --app-warning: #fbbf24;
+  --app-warning-text: #fbbf24;
+  --app-shadow-card: 0 28px 80px -40px rgba(0, 0, 0, 0.95);
+  --app-shadow-float: 0 28px 80px -40px rgba(0, 0, 0, 0.95);
+}
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    ui-sans-serif, system-ui, sans-serif;
+
+  --color-app: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-surface-2: var(--app-surface-2);
+  --color-ink: var(--app-ink);
+  --color-sub: var(--app-sub);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-line);
+  --color-hover: var(--app-hover);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-positive: var(--app-positive);
+  --color-positive-text: var(--app-positive-text);
+  --color-negative: var(--app-negative);
+  --color-negative-text: var(--app-negative-text);
+  --color-warning: var(--app-warning);
+  --color-warning-text: var(--app-warning-text);
+
+  --shadow-card: var(--app-shadow-card);
+  --shadow-float: var(--app-shadow-float);
+}
+
+/* ── Brend palitrasi — login sahifasi va gradient aksentlar uchun ────── */
+@theme {
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #05070f;
+  --color-ink-900: #070b16;
+  --color-ink-850: #0a1020;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
+
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-violet-400: #a78bfa;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-app text-ink antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--app-accent) 32%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, currentColor 18%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+@layer utilities {
+  /* Asosiy sirt — CRM'dagi glass karta (oq shisha, hairline chegara, yumshoq soya) */
+  .surface {
+    @apply border border-white/60 bg-white/65 backdrop-blur-xl;
+    box-shadow: var(--app-shadow-card);
+  }
+  .dark .surface {
+    @apply border-white/10 bg-white/[0.045];
+    box-shadow: var(--app-shadow-card);
+  }
+
+  .surface-2 {
+    @apply border border-white/50 bg-white/45 backdrop-blur-lg;
+  }
+  .dark .surface-2 {
+    @apply border-white/10 bg-white/[0.03];
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--app-ink) 6%, transparent) 0%,
+      color-mix(in oklab, var(--app-ink) 12%, transparent) 50%,
+      color-mix(in oklab, var(--app-ink) 6%, transparent) 100%
+    );
+    background-size: 600px 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .fade-up {
+    animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* ── Login / gradient uslublari (CRM dizayni bilan bir xil) ─────────── */
+  .glass {
+    @apply border border-white/60 bg-white/65 shadow-[0_20px_60px_-32px_rgba(15,23,42,0.45)] backdrop-blur-xl;
+  }
+  .dark .glass {
+    @apply border-white/10 bg-white/[0.045] shadow-[0_28px_80px_-40px_rgba(0,0,0,0.95)];
+  }
+
+  .glass-soft {
+    @apply border border-slate-200/70 bg-white/55 backdrop-blur-lg;
+  }
+  .dark .glass-soft {
+    @apply border-white/10 bg-white/[0.03];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent;
+  }
+  .dark .text-gradient {
+    @apply from-brand-300 via-brand-400 to-accent-400;
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 9s ease-in-out infinite;
+  }
+  .animate-pulse-ring {
+    animation: pulseRing 2.6s ease-out infinite;
+  }
+
+  .app-bg-mesh {
+    background-image:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--color-brand-500) 13%, transparent) 0%,
+        transparent 46%
+      ),
+      linear-gradient(
+        225deg,
+        color-mix(in oklab, var(--color-accent-500) 10%, transparent) 0%,
+        transparent 50%
+      ),
+      linear-gradient(
+        0deg,
+        color-mix(in oklab, var(--color-violet-400) 9%, transparent) 0%,
+        transparent 44%
+      );
+  }
+  .dark .app-bg-mesh {
+    background-image:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--color-brand-500) 24%, transparent) 0%,
+        transparent 52%
+      ),
+      linear-gradient(
+        225deg,
+        color-mix(in oklab, var(--color-accent-500) 18%, transparent) 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        0deg,
+        color-mix(in oklab, var(--color-violet-400) 16%, transparent) 0%,
+        transparent 50%
+      );
+  }
+
+  .app-bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(100, 116, 139, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.09) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  }
+  .dark .app-bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  }
+}
+
+@keyframes shimmer {  0% {
+    background-position: 600px 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes donutIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

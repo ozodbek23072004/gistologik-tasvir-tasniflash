@@ -1,0 +1,29 @@
+# ── Python ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[oc]
+build/
+wheels/
+*.egg-info
+
+# ── Virtual muhit ─────────────────────────────────────────────────────
+.venv/
+venv/
+
+# ── Node / frontend ───────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ── Muhit va maxfiy fayllar ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Muharrir / OS ─────────────────────────────────────────────────────
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
