@@ -47,6 +47,10 @@ Sayt: **https://bmi.aitizim.uz** (serfayz serveri · nginx + Let's Encrypt · Cl
 | Serverni birinchi sozlash | `deploy/install-server.sh` (root) |
 | Cloudflare qo'llanmasi | `deploy/CLOUDFLARE.md` |
 
+`ozodbek.codes` va `ozodbek.tech` ham Cloudflare orqali shu serverga ulangan
+(NS: `bristol` / `peter.ns.cloudflare.com`, SSL `Full (strict)`) — tafsilot
+`deploy/CLOUDFLARE.md` da.
+
 Kelajakdagi backend uchun nginx'da `/api/` → `127.0.0.1:8001` (FastAPI) proxy
 bloki tayyor turadi — konfigni ochib izohdan chiqarish kifoya.
 

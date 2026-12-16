@@ -33,21 +33,32 @@ Yangilash: `./deploy/deploy.sh`
 
 ---
 
-## 2. `ozodbek.codes` va `ozodbek.tech` — Cloudflare'ga ulash
+## 2. `ozodbek.codes` va `ozodbek.tech` — Cloudflare'ga ulandi ✅
 
-Hozir ikkalasi ham to'g'ridan-to'g'ri serverga qaraydi (Cloudflare'siz):
+Ikkala domen ham Cloudflare orqali ishlaydi. Yakuniy holat:
 
-| Domen | Hozirgi NS | Registrar |
-|---|---|---|
-| `ozodbek.codes` | `ns1bqx.name.com` … | **Name.com** |
-| `ozodbek.tech` | `ns1.dns.host` … | **dns.host** (yoki sotib olingan joy) |
+| Domen | NS (Cloudflare) | Registrar | Holat |
+|---|---|---|---|
+| `ozodbek.codes` | `bristol.ns.cloudflare.com`, `peter.ns.cloudflare.com` | Name.com | Active ✅ |
+| `ozodbek.tech` | `bristol.ns.cloudflare.com`, `peter.ns.cloudflare.com` | Namify (registrar: InterNetX/IONOS) | Active ✅ |
+
+Har ikkala zonada sozlamalar bir xil:
+
+| Sozlama | Qiymat |
+|---|---|
+| DNS | `A @` → `193.180.210.193` (🟠 Proxied) + `A www` → `193.180.210.193` (🟠 Proxied) |
+| SSL/TLS rejimi | `Full (strict)` |
+| Always Use HTTPS | ON |
+| Automatic HTTPS Rewrites | ON |
+| TLS 1.3 | ON |
+| Rocket Loader | OFF |
+| `http://` → `https://` | 301 |
 
 Origin'da ikkala domen uchun ham LE sertifikati bor
 (`ozodbek.codes`, `ozodbek.tech` — apex + `www` bilan), shuning uchun
-`Full (strict)` darhol ishlaydi. MX/TXT yozuvlar yo'q — ko'chirishda
-yo'qoladigan pochta yozuvi ham yo'q.
+`Full (strict)` ishlaydi. MX/TXT yozuvlar yo'q — pochta yozuvi yo'qolmagan.
 
-### Qadam-baqadam
+### Yangi domen uchun qadam-baqadam
 
 1. **Cloudflare'ga sayt qo'shish**
    [dash.cloudflare.com](https://dash.cloudflare.com) → **Add a site** →
@@ -58,12 +69,15 @@ yo'qoladigan pochta yozuvi ham yo'q.
    > `ozodbek.tech` uchun ham xuddi shu ishni **alohida** bajaring (har bir domen —
    > alohida "zone").
 
-2. **Nameserverlarni ko'chirish.** Cloudflare 2 ta NS beradi, masalan
-   `dana.ns.cloudflare.com` va `rob.ns.cloudflare.com`. Ularni registrar panelida
-   domenning **nameserver (NS)** bo'limiga yozib, eskisini o'chiring:
-   - `ozodbek.codes` → Name.com → *My Domains* → *Manage* → *Nameservers* →
-     *Edit* → Cloudflare NS'lari (`.com` oxiridagi nuqta qo'yilmaydi).
-   - `ozodbek.tech` → domen sotib olingan panel → *DNS / Nameservers* → xuddi shunday.
+2. **Nameserverlarni ko'chirish.** Cloudflare 2 ta NS beradi
+   (bizning zonada: `bristol.ns.cloudflare.com` va `peter.ns.cloudflare.com`).
+   Ularni registrar panelida domenning **nameserver (NS)** bo'limiga yozib,
+   eskisini o'chiring:
+   - **Name.com** → *My Domains* → *Manage* → *Manage Nameservers* →
+     *Clear list* → *Add nameserver* ×2 → Cloudflare NS'lari → **Save**.
+   - **Namify** (get.tech) → *Manage domain* → *DNS* → *Nameservers* →
+     *Custom nameservers* → 2 ta NS → **Done**.
+   - Nuqta (`.`) oxiriga qo'yilmaydi.
 
 3. **Kutish.** Odatda 5 daqiqadan 2 soatgacha (ba'zan 24 soat). Tekshirish:
 
