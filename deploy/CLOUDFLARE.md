@@ -46,7 +46,7 @@ Har ikkala zonada sozlamalar bir xil:
 
 | Sozlama | Qiymat |
 |---|---|
-| DNS | `A @` → `193.180.210.193` (🟠 Proxied) + `A www` → `193.180.210.193` (🟠 Proxied) |
+| DNS | `A @` → `193.180.210.193` (🟠 Proxied) + `A www` → `193.180.210.193` (🟠 Proxied) + **`A *` → `193.180.210.193` (🟠 Proxied)** |
 | SSL/TLS rejimi | `Full (strict)` |
 | Always Use HTTPS | ON |
 | Automatic HTTPS Rewrites | ON |
@@ -54,9 +54,49 @@ Har ikkala zonada sozlamalar bir xil:
 | Rocket Loader | OFF |
 | `http://` → `https://` | 301 |
 
-Origin'da ikkala domen uchun ham LE sertifikati bor
-(`ozodbek.codes`, `ozodbek.tech` — apex + `www` bilan), shuning uchun
-`Full (strict)` ishlaydi. MX/TXT yozuvlar yo'q — pochta yozuvi yo'qolmagan.
+### Wildcard subdomenlar + bitta sertifikat
+
+Har ikkala domenda **`*` wildcard yozuvi** bor — `foo.ozodbek.codes`,
+`bar.ozodbek.tech` kabi ixtiyoriy subdomen Cloudflare → serverga bir xil boradi.
+Origin nginx konfiguratsiyalarida `server_name` da `*.ozodbek.codes` /
+`*.ozodbek.tech` turadi, shuning uchun **yangi subdomen uchun nginx'ga
+qo'l tegmaydi**.
+
+SSL esa alohida subdomen sertifikatlari emas, **har bir domen uchun bitta
+wildcard sertifikat** (DNS-01 + Cloudflare API orqali olingan):
+
+| Sertifikat | SAN | Yangilanish |
+|---|---|---|
+| `/etc/letsencrypt/live/ozodbek.codes/` | `ozodbek.codes`, `*.ozodbek.codes` | `dns-cloudflare`, 2027-03-16 gacha, avtomatik |
+| `/etc/letsencrypt/live/ozodbek.tech/` | `ozodbek.tech`, `*.ozodbek.tech` | `dns-cloudflare`, 2027-03-16 gacha, avtomatik |
+
+Sertifikatlar **Cloudflare DNS orqali** yangilanadi (serverning 80-portiga
+bog'liq emas):
+
+- Cloudflare API token: "Edit zone DNS" huquqi bilan, `certbot-wildcard` nomi
+  ostida. Faqat serverda, `root:root 600` ruxsat bilan turadi:
+  `/etc/letsencrypt/cloudflare.ini`
+- `certbot-dns-cloudflare` snap plagini o'rnatilgan
+- `certbot.timer` har kuni tekshiradi; `certbot renew --dry-run` ikkala domen
+  uchun ham muvaffaqiyatli o'tgan
+
+Yangi subdomen qo'shish: hech narsa qilish shart emas — DNS'dagi `*` yozuvi
+tufayli u avtomatik shu domendagi saytni ko'rsatadi.
+
+Bitta domenni yangilash:
+
+```bash
+ssh serfayz
+sudo certbot certonly --dns-cloudflare \
+  --dns-cloudflare-credentials /etc/letsencrypt/cloudflare.ini \
+  --dns-cloudflare-propagation-seconds 30 \
+  -d "*.ozodbek.codes" -d "ozodbek.codes" --cert-name ozodbek.codes --expand
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+> ⚠️ `*.domen` sertifikat faqat bitta daraja subdomenni qamraydi:
+> `a.ozodbek.codes` ✅, `a.b.ozodbek.codes` ❌. Ikkinchisi kerak bo'lsa —
+> alohida sertifikat yoki `*.*` uchun yana bir SAN qo'shiladi.
 
 ### Yangi domen uchun qadam-baqadam
 
@@ -96,6 +136,7 @@ Origin'da ikkala domen uchun ham LE sertifikati bor
    |---|---|---|---|
    | A | `@` | `193.180.210.193` | 🟠 Proxied |
    | A | `www` | `193.180.210.193` | 🟠 Proxied |
+   | A | `*` | `193.180.210.193` | 🟠 Proxied |
 
    (yoki `www` uchun `CNAME` → `ozodbek.codes`, Proxied).
 
