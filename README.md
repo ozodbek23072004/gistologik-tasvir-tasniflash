@@ -31,6 +31,25 @@ npm run dev        # http://localhost:5274
 - Bitta umumiy fon (`AppBackground`) va 6 ta rang mavzusi + light/dark rejimi
 - Mobilga to'liq moslashgan
 
+## Deploy (production)
+
+Sayt: **https://bmi.aitizim.uz** (serfayz serveri · nginx + Let's Encrypt · Cloudflare Full strict)
+
+```bash
+./deploy/deploy.sh          # build + serverga ko'chirish
+./deploy/deploy.sh --push   # avval GitHubga push, keyin deploy
+```
+
+| Nima | Qayerda |
+|---|---|
+| Statik build | `/var/www/bmi.aitizim.uz/dist` |
+| nginx vhost | `deploy/nginx/bmi.aitizim.uz.conf` |
+| Serverni birinchi sozlash | `deploy/install-server.sh` (root) |
+| Cloudflare qo'llanmasi | `deploy/CLOUDFLARE.md` |
+
+Kelajakdagi backend uchun nginx'da `/api/` → `127.0.0.1:8001` (FastAPI) proxy
+bloki tayyor turadi — konfigni ochib izohdan chiqarish kifoya.
+
 ## Backend (reja)
 
 FastAPI + PyTorch: model inference, Grad-CAM issiqlik xaritasi, sinflar bo'yicha taqqoslash,
